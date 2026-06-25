@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>meeeee — Art Detective</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <p class="site-name">meeeee</p>
+      <h1>Art Detective</h1>
+      <p class="theme-label">Read the clue · name the artist</p>
+    </header>
+
+    <nav class="site-nav" aria-label="Site pages">
+      <a href="index.html" class="site-nav-link">Home</a>
+      <a href="page-1.html" class="site-nav-link">Page 1 Driving Simulator</a>
+      <a href="page-2.html" class="site-nav-link">Page 2 Flappy Bired</a>
+      <a href="art-detective.html" class="site-nav-link site-nav-link--active">Art Detective</a>
+      <a href="core-skills.html" class="site-nav-link">Core Skills</a>
+      <a href="about.html" class="site-nav-link">About</a>
+    </nav>
+
+    <section class="art-game" aria-labelledby="case-heading">
+      <div class="art-score-bar">
+        <span>Score: <strong id="art-score">0</strong></span>
+        <span>Case <strong id="art-case-num">1</strong> / <strong id="art-case-total">5</strong></span>
+      </div>
+
+      <div id="art-canvas" class="art-canvas" aria-hidden="true"></div>
+
+      <h2 id="case-heading" class="art-case-title">The Case</h2>
+      <p id="art-clue" class="art-clue">Loading clue…</p>
+
+      <div id="art-choices" class="art-choices" role="group" aria-label="Artist choices"></div>
+
+      <p id="art-feedback" class="art-feedback" aria-live="polite"></p>
+
+      <button id="art-next-btn" type="button" class="art-next-btn hidden">Next Case →</button>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-tagline">Art Detective · by Niko Lazos</p>
+    </footer>
+  </div>
+
+  <script src="art-detective.js"></script>
+</body>
+</html>

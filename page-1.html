@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>meeeee — Page 1: Driving Simulator</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <p class="site-name">meeeee</p>
+      <h1>Driving Simulator</h1>
+      <p class="page-label">Page 1</p>
+      <p class="theme-label">Desert highway · LaFerrari · third-person</p>
+      <p class="drive-header-best">Best distance: <strong id="drive-header-best">0</strong> m</p>
+    </header>
+
+    <nav class="site-nav" aria-label="Site pages">
+      <a href="index.html" class="site-nav-link">Home</a>
+      <a href="page-1.html" class="site-nav-link site-nav-link--active">Page 1 Driving Simulator</a>
+      <a href="page-2.html" class="site-nav-link">Page 2 Flappy Bired</a>
+      <a href="art-detective.html" class="site-nav-link">Art Detective</a>
+      <a href="core-skills.html" class="site-nav-link">Core Skills</a>
+      <a href="about.html" class="site-nav-link">About</a>
+    </nav>
+
+    <div class="game-wrap drive-wrap">
+      <div id="drive-view" aria-label="Driving simulator 3D view"></div>
+
+      <div id="drive-overlay" class="overlay">
+        <div class="card card--small">
+          <span class="overlay-icon">🏎️</span>
+          <h2>LaFerrari</h2>
+          <p class="subtitle">Chase cam behind the spoiler · dodge barriers</p>
+          <p class="drive-controls-preview">← → or A D to steer · Auto drive · Hit anything = game over</p>
+          <p class="overlay-high-score">Best distance: <strong id="drive-overlay-best">0</strong> m</p>
+          <button id="drive-start-btn" type="button">Start Driving</button>
+        </div>
+      </div>
+
+      <div id="drive-hud" class="drive-hud hidden">
+        <a href="index.html" class="drive-home-btn">🏠 Go Home</a>
+        <div class="drive-dist">
+          <span class="drive-dist-label">DIST</span>
+          <span id="drive-dist-value">0</span>
+          <span class="drive-dist-unit">m</span>
+        </div>
+        <div class="drive-speed">
+          <span class="drive-speed-label">SPEED</span>
+          <span id="drive-speed-value">0</span>
+          <span class="drive-speed-unit">km/h</span>
+        </div>
+        <div class="drive-hud-actions">
+          <button id="drive-highscore-btn" type="button" class="drive-action-btn drive-action-btn--gold">🏆 High Score</button>
+        </div>
+        <p class="drive-hud-hint">← → steer · Space brake</p>
+        <div class="drive-touch-controls">
+          <button id="drive-left-btn" type="button" class="drive-touch-btn" aria-label="Steer left">◀</button>
+          <button id="drive-brake-btn" type="button" class="drive-touch-btn drive-touch-btn--brake" aria-label="Brake">■</button>
+          <button id="drive-right-btn" type="button" class="drive-touch-btn" aria-label="Steer right">▶</button>
+        </div>
+      </div>
+
+      <div id="drive-game-over" class="drive-game-over hidden">
+        <div class="card card--small">
+          <h2>You crashed!</h2>
+          <p>Distance: <strong id="drive-final-dist">0</strong> m</p>
+          <p>Best: <strong id="drive-gameover-best">0</strong> m</p>
+          <button id="drive-retry-btn" type="button">Try Again</button>
+        </div>
+      </div>
+
+      <div id="drive-highscore-popup" class="drive-highscore-popup hidden">
+        <div class="card card--small">
+          <h2>🏆 High Score</h2>
+          <p class="drive-highscore-value"><strong id="drive-popup-best">0</strong> m</p>
+          <p class="drive-highscore-sub">Farthest distance saved</p>
+          <button id="drive-highscore-close" type="button">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p class="footer-tagline">Page 1 · Project by Niko Lazos</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="drive.js"></script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>meeeee — Page 2: Flappy Bired</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <p class="site-name">meeeee</p>
+      <h1>Flappy Bired</h1>
+      <p class="page-label">Page 2</p>
+      <p id="theme-label" class="theme-label">Loading theme…</p>
+      <div class="theme-picker theme-picker--header">
+        <div class="theme-btns" role="group" aria-label="Game theme">
+          <button type="button" class="theme-btn theme-btn--football theme-btn--active" data-theme-mode="football">🏈 Football Mode</button>
+          <button type="button" class="theme-btn theme-btn--random" data-theme-mode="random">🎲 Random Theme</button>
+        </div>
+      </div>
+      <p id="difficulty-header" class="difficulty-header">Difficulty: Normal</p>
+      <p class="high-score-header">High Score: <strong id="header-high-score">0</strong></p>
+      <p class="coin-header">🪙 <strong id="header-coins">0</strong></p>
+      <p class="boost-header">🐢 Slow Boosts: <strong id="header-boosts">0</strong></p>
+    </header>
+
+    <nav class="site-nav" aria-label="Site pages">
+      <a href="index.html" class="site-nav-link">Home</a>
+      <a href="page-1.html" class="site-nav-link">Page 1 Driving Simulator</a>
+      <a href="page-2.html" class="site-nav-link site-nav-link--active">Page 2 Flappy Bired</a>
+      <a href="art-detective.html" class="site-nav-link">Art Detective</a>
+      <a href="core-skills.html" class="site-nav-link">Core Skills</a>
+      <a href="about.html" class="site-nav-link">About</a>
+    </nav>
+
+    <div class="game-wrap">
+      <canvas id="game" width="400" height="600" aria-label="Flappy Bired game canvas"></canvas>
+
+      <div id="overlay" class="overlay">
+        <div class="card">
+          <span id="overlay-icon" class="overlay-icon">🐦</span>
+          <h2 id="overlay-title">Flappy Bired</h2>
+          <p id="overlay-subtitle" class="subtitle">Tap or press Space to flap!</p>
+          <p id="overlay-theme" class="theme-badge"></p>
+          <p class="overlay-high-score">High Score: <strong id="overlay-high-score">0</strong></p>
+          <p class="overlay-coins">Coins: <strong id="overlay-coins">0</strong></p>
+          <div class="shop">
+            <button id="slow-boost-buy-btn" type="button" class="shop-btn">Buy Slow Boost — 10 coins</button>
+            <p class="boost-owned">Owned: <strong id="overlay-boosts">0</strong></p>
+            <button id="invincible-buy-btn" type="button" class="shop-btn shop-btn--shield">Buy Invincible — 30 coins</button>
+            <p class="boost-owned boost-owned--shield">Owned: <strong id="overlay-invincible">0</strong></p>
+          </div>
+          <div class="difficulty-picker">
+            <p class="difficulty-label">Difficulty</p>
+            <div class="difficulty-btns" role="group" aria-label="Difficulty level">
+              <button type="button" class="diff-btn" data-diff="beginner">Beginner</button>
+              <button type="button" class="diff-btn" data-diff="easy">Easy</button>
+              <button type="button" class="diff-btn diff-btn--active" data-diff="normal">Normal</button>
+              <button type="button" class="diff-btn" data-diff="hard">Hard</button>
+            </div>
+          </div>
+          <div class="theme-picker">
+            <p class="difficulty-label">Theme</p>
+            <div class="theme-btns" role="group" aria-label="Game theme">
+              <button type="button" class="theme-btn theme-btn--football theme-btn--active" data-theme-mode="football">🏈 Football Mode</button>
+              <button type="button" class="theme-btn theme-btn--random" data-theme-mode="random">🎲 Random Theme</button>
+            </div>
+          </div>
+          <button id="start-btn" type="button">Play</button>
+          <p class="hint">Click · Space · Tap · P = Pause · B = Slow · F = Fast · I = Invincible</p>
+        </div>
+      </div>
+
+      <div id="score-display" class="score-display hidden">
+        <span id="score">0</span>
+      </div>
+
+      <div id="hud-top-right" class="hud-top-right hidden">
+        <button id="pause-btn" type="button" class="pause-btn" aria-label="Pause game">⏸</button>
+        <div id="high-score-display" class="high-score-display">
+          <span class="high-score-label">HI</span>
+          <span id="live-high-score">0</span>
+        </div>
+      </div>
+
+      <div id="coin-display" class="coin-display hidden">
+        <span class="coin-label">🪙</span>
+        <span id="live-coins">0</span>
+      </div>
+
+      <div id="boost-display" class="boost-display hidden">
+        <span class="boost-label">🐢</span>
+        <span id="live-boosts">0</span>
+      </div>
+
+      <div id="invincible-timer" class="invincible-timer hidden">
+        🛡️ INV <strong id="invincible-time-left">5.0</strong>s
+      </div>
+
+      <div id="power-buttons" class="power-buttons hidden">
+        <button id="slow-boost-live" type="button" class="power-btn power-btn--slow">Use Slow (0)</button>
+        <button id="fast-speed-btn" type="button" class="power-btn power-btn--fast">⚡ Fast</button>
+        <button id="invincible-btn" type="button" class="power-btn power-btn--shield">Use Invincible (0)</button>
+      </div>
+
+      <div id="pause-overlay" class="pause-overlay hidden">
+        <div class="pause-card">
+          <h2>Paused</h2>
+          <p class="pause-subtitle">Resume clears every pipe ahead of you, then opens a wide gap before the next one.</p>
+          <button id="resume-btn" type="button">Resume</button>
+        </div>
+      </div>
+
+      <div id="countdown-overlay" class="countdown-overlay hidden">
+        <span id="countdown-number">3</span>
+        <p id="countdown-hint" class="countdown-hint hidden">Press Space</p>
+      </div>
+
+      <div id="checkpoint-overlay" class="checkpoint-overlay hidden">
+        <p id="checkpoint-title" class="checkpoint-title">Checkpoint!</p>
+        <p id="checkpoint-sub" class="checkpoint-sub">+1 Free Revive</p>
+        <p id="checkpoint-flaps" class="checkpoint-flaps">Press Space · 0/3</p>
+      </div>
+
+      <div id="hard-win" class="game-over hidden" aria-hidden="true">
+        <div class="card card--small card--win">
+          <h2>🏆 Hard Mode Complete!</h2>
+          <p>You earned <strong>100 coins</strong> and reached 200!</p>
+          <p>Score: <strong id="hard-win-score">0</strong></p>
+          <button id="hard-win-retry" type="button">Play Again</button>
+        </div>
+      </div>
+
+      <div id="game-over" class="game-over hidden">
+        <div class="card card--small">
+          <h2>Game Over!</h2>
+          <p>Score: <strong id="final-score">0</strong></p>
+          <p>Best: <strong id="best-score">0</strong></p>
+          <p>Coins earned: <strong id="run-coins">0</strong></p>
+          <p class="overlay-coins">Total coins: <strong id="game-over-coins">0</strong></p>
+          <div class="theme-picker theme-picker--compact">
+            <p class="difficulty-label">Theme</p>
+            <div class="theme-btns" role="group" aria-label="Game theme">
+              <button type="button" class="theme-btn theme-btn--football" data-theme-mode="football">🏈 Football Mode</button>
+              <button type="button" class="theme-btn theme-btn--random" data-theme-mode="random">🎲 Random Theme</button>
+            </div>
+          </div>
+          <button id="retry-btn" type="button">Try Again</button>
+          <button id="revive-btn" type="button" class="revive-btn">Revive — 70 coins</button>
+          <div class="shop shop--compact">
+            <button id="slow-boost-buy-btn-go" type="button" class="shop-btn">Buy Slow Boost — 10 coins</button>
+            <p class="boost-owned">Owned: <strong id="game-over-boosts">0</strong></p>
+            <button id="invincible-buy-btn-go" type="button" class="shop-btn shop-btn--shield">Buy Invincible — 30 coins</button>
+            <p class="boost-owned boost-owned--shield">Owned: <strong id="game-over-invincible">0</strong></p>
+          </div>
+          <p id="game-over-difficulty" class="game-over-difficulty"></p>
+          <div class="difficulty-picker difficulty-picker--compact">
+            <div class="difficulty-btns" role="group" aria-label="Difficulty level">
+              <button type="button" class="diff-btn diff-btn--go" data-diff="beginner">Beginner</button>
+              <button type="button" class="diff-btn diff-btn--go" data-diff="easy">Easy</button>
+              <button type="button" class="diff-btn diff-btn--go" data-diff="normal">Normal</button>
+              <button type="button" class="diff-btn diff-btn--go" data-diff="hard">Hard</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p class="footer-tagline">Page 2 · Football Mode or random theme 🏈🎲</p>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

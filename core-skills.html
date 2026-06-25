@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>meeeee — Core Skills</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app" class="app--core-skills">
+    <header class="header header--compact">
+      <p class="site-name">meeeee</p>
+      <h1>Core Skills</h1>
+      <p class="theme-label">Alpha School · fix every printer</p>
+      <p id="cs-hud" class="cs-hud hidden">Printers fixed: <strong id="cs-tangle-pct">0/6</strong></p>
+    </header>
+
+    <nav class="site-nav" aria-label="Site pages">
+      <a href="index.html" class="site-nav-link">Home</a>
+      <a href="page-1.html" class="site-nav-link">Page 1 Driving Simulator</a>
+      <a href="page-2.html" class="site-nav-link">Page 2 Flappy Bired</a>
+      <a href="art-detective.html" class="site-nav-link">Art Detective</a>
+      <a href="core-skills.html" class="site-nav-link site-nav-link--active">Core Skills</a>
+      <a href="about.html" class="site-nav-link">About</a>
+    </nav>
+
+    <div class="cs-wrap">
+      <div id="cs-view" tabindex="0" aria-label="Core Skills 3D classroom"></div>
+
+      <div id="cs-overlay" class="cs-overlay">
+        <div class="cs-card">
+          <span class="cs-card-icon">🖨️</span>
+          <h2>Printer Room Emergency!</h2>
+          <p class="cs-card-text">Walk straight back through the open doorway into the printer room. Six Bambu Lab A1 printers need fixing — clogged nozzles, unplugged cords, and tangled filament.</p>
+          <p class="cs-card-label">Pick your character</p>
+          <div class="cs-char-pick">
+            <button type="button" id="cs-pick-boy" class="cs-char-btn cs-char-btn--active" aria-pressed="true">Boy</button>
+            <button type="button" id="cs-pick-girl" class="cs-char-btn" aria-pressed="false">Girl</button>
+          </div>
+          <button type="button" id="cs-start-btn" class="cs-start-btn">Enter Classroom</button>
+          <p class="cs-hint">↑↓ move · ←→ turn · walk through doorway · Space near printer to fix</p>
+        </div>
+      </div>
+
+      <div id="cs-win" class="cs-overlay hidden">
+        <div class="cs-card cs-card--win">
+          <span class="cs-card-icon">✅</span>
+          <h2>All Printers Fixed!</h2>
+          <p class="cs-card-text">Every Bambu Lab A1 in the printer room is running. Core Skills is back in business!</p>
+          <button type="button" id="cs-restart-btn" class="cs-start-btn">Play Again</button>
+        </div>
+      </div>
+    </div>
+
+    <p id="cs-prompt" class="cs-prompt hidden" aria-live="polite"></p>
+
+    <div id="cs-touch" class="cs-touch hidden" aria-hidden="true">
+      <div class="cs-touch-row">
+        <button type="button" class="cs-touch-btn" data-key="up">▲</button>
+      </div>
+      <div class="cs-touch-row">
+        <button type="button" class="cs-touch-btn" data-key="left">◀</button>
+        <button type="button" class="cs-touch-btn cs-touch-btn--action" data-key="space">Fix</button>
+        <button type="button" class="cs-touch-btn" data-key="right">▶</button>
+      </div>
+      <div class="cs-touch-row">
+        <button type="button" class="cs-touch-btn" data-key="down">▼</button>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p class="footer-tagline">A meeeee game by Niko Lazos</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="core-skills.js"></script>
+</body>
+</html>
